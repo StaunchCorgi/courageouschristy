@@ -1,0 +1,292 @@
+---
+const eventTypes = [
+  "Keynote Presentation",
+  "Workshop or Training",
+  "Panel Discussion",
+  "College or University Event",
+  "Military Event",
+  "Law Enforcement Event",
+  "Church or Faith-Based Event",
+  "Corporate Event",
+  "Conference",
+  "Media Interview",
+  "Other"
+];
+
+const audienceTypes = [
+  "Students",
+  "Mental Health Professionals",
+  "Law Enforcement",
+  "Military Personnel",
+  "Faith Community",
+  "Corporate Team",
+  "Survivors and Advocates",
+  "General Public",
+  "Other"
+];
+---
+
+<section class="booking-section" id="booking">
+  <div class="booking-section__glow booking-section__glow--left"></div>
+  <div class="booking-section__glow booking-section__glow--right"></div>
+
+  <div class="container booking-section__container">
+    <div class="booking-section__intro">
+      <span class="section-eyebrow">Speaking enquiries</span>
+
+      <h2>
+        Invite Christy to
+        <span>speak at your event.</span>
+      </h2>
+
+      <p>
+        Share a few details about your organisation, audience and event.
+        This information helps determine availability and the best format
+        for your engagement.
+      </p>
+
+      <div class="booking-section__details">
+        <div class="booking-detail">
+          <span class="booking-detail__number">01</span>
+
+          <div>
+            <strong>Tell us about your event</strong>
+            <p>
+              Include the event type, date, location and audience.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-detail">
+          <span class="booking-detail__number">02</span>
+
+          <div>
+            <strong>Choose your preferred format</strong>
+            <p>
+              Keynotes, workshops, panels and virtual presentations are available.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-detail">
+          <span class="booking-detail__number">03</span>
+
+          <div>
+            <strong>Receive a response</strong>
+            <p>
+              The team will follow up regarding availability and next steps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form
+      class="booking-form"
+      method="POST"
+      action="/thank-you"
+    >
+      <div class="booking-form__header">
+        <span>Booking request</span>
+        <p>Fields marked with * are required.</p>
+      </div>
+
+      <div class="booking-form__grid">
+        <div class="form-field">
+          <label for="fullName">Full name *</label>
+
+          <input
+            id="fullName"
+            name="fullName"
+            type="text"
+            autocomplete="name"
+            placeholder="Your full name"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email address *</label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@organisation.com"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Phone number</label>
+
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="+1 000 000 0000"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="organisation">Organisation *</label>
+
+          <input
+            id="organisation"
+            name="organisation"
+            type="text"
+            autocomplete="organization"
+            placeholder="Organisation or institution"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="eventType">Event type *</label>
+
+          <select id="eventType" name="eventType" required>
+            <option value="" disabled selected>
+              Select an event type
+            </option>
+
+            {eventTypes.map((eventType) => (
+              <option value={eventType}>
+                {eventType}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="audienceType">Primary audience *</label>
+
+          <select id="audienceType" name="audienceType" required>
+            <option value="" disabled selected>
+              Select an audience
+            </option>
+
+            {audienceTypes.map((audienceType) => (
+              <option value={audienceType}>
+                {audienceType}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="eventDate">Preferred event date *</label>
+
+          <input
+            id="eventDate"
+            name="eventDate"
+            type="date"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="audienceSize">Estimated audience size</label>
+
+          <input
+            id="audienceSize"
+            name="audienceSize"
+            type="number"
+            min="1"
+            placeholder="For example, 250"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="format">Event format *</label>
+
+          <select id="format" name="format" required>
+            <option value="" disabled selected>
+              Select a format
+            </option>
+
+            <option value="In person">In person</option>
+            <option value="Virtual">Virtual</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Not decided">Not decided yet</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="location">Event location</label>
+
+          <input
+            id="location"
+            name="location"
+            type="text"
+            placeholder="City, state or online"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="budget">Estimated speaker budget</label>
+
+          <select id="budget" name="budget">
+            <option value="" selected>
+              Select a budget range
+            </option>
+
+            <option value="Under $2,500">Under $2,500</option>
+            <option value="$2,500–$5,000">$2,500–$5,000</option>
+            <option value="$5,000–$10,000">$5,000–$10,000</option>
+            <option value="$10,000+">$10,000+</option>
+            <option value="Not determined">Not determined yet</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="topic">Preferred speaking topic</label>
+
+          <input
+            id="topic"
+            name="topic"
+            type="text"
+            placeholder="Domestic violence, resilience, mental health..."
+          />
+        </div>
+
+        <div class="form-field form-field--full">
+          <label for="message">Tell us about your event *</label>
+
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="Share your event goals, audience needs, preferred topic and any other helpful details."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="checkbox-field">
+            <input
+              type="checkbox"
+              name="consent"
+              required
+            />
+
+            <span>
+              I consent to being contacted regarding this speaking enquiry.
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <button class="booking-form__button" type="submit">
+        <span>Submit booking request</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <p class="booking-form__note">
+        Submitting this form does not confirm a booking. Availability and final
+        engagement details will be confirmed separately.
+      </p>
+    </form>
+  </div>
+</section>

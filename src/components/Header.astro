@@ -1,0 +1,35 @@
+---
+const links = [
+    { label: "About", href: "#about" },
+    { label: "Speaking", href: "#speaking" },
+    { label: "Media", href: "#media" },
+    { label: "Contact", href: "#contact" },
+    { label: "Foundation", href: "https://christysims.org/christy-sims-bio/" }
+];
+---
+
+<header class="site-header">
+    <div class="container site-header__inner">
+
+        <a href="/" class="site-logo">
+            <span class="site-logo__mark">C</span>
+
+            <span class="site-logo__text">
+                Courageous Christy
+            </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            {links.map((link) => (
+                <a href={link.href}>
+                    {link.label}
+                </a>
+            ))}
+        </nav>
+
+        <a href="#booking" class="button button--small">
+            Book a keynote
+        </a>
+
+    </div>
+</header>
